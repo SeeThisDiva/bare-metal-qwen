@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen-inference-engine"
+version = "0.1.0"
+description = "From-scratch LLM inference engine for Qwen2.5-0.5B-Instruct"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "SeeThisDiva" }]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=2.0",
+    "huggingface_hub>=0.25",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "safetensors>=0.4",
+    "ml-dtypes>=0.4",
+    "tokenizers>=0.20",
+    # Install CPU-only PyTorch via: pip install torch --index-url https://download.pytorch.org/whl/cpu
+    "torch>=2.6",
+    "transformers>=4.45",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+cuda = [
+    "nvidia-cuda-nvrtc>=12.0",
+]
+
+[tool.setuptools]
+packages = ["engine"]
+
+[tool.setuptools.package-data]
+engine = ["cuda_kernels.cu"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = [
+    "slow: full-model tests (minutes)",
+    "gpu: requires CUDA",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+exclude = ["build", "dist", "tools"]
+
+[tool.ruff.lint]
+ignore = ["PYI034", "PYI036", "TRY004", "BLE001", "S110"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+files = ["engine"]
